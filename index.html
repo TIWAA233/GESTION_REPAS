@@ -1,1370 +1,2916 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Boutique Maman Diby</title>
+<title>GSE Délice</title>
 
 <style>
-
-/* ================= BASE ================= */
-
 *{
+    box-sizing:border-box;
     margin:0;
     padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
 }
 
 body{
-    background:#f5f5f5;
-    color:#222;
+    font-family:Arial, sans-serif;
+    background:#f6f7f5;
+    color:#18251e;
 }
 
-/* ================= HEADER ================= */
+button,input,select,textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.page{
+    display:none;
+    min-height:calc(100vh - 75px);
+}
+
+.page.active{
+    display:block;
+}
+
+/* HEADER */
 
 header{
+    height:75px;
     background:white;
-    padding:15px 6%;
+    border-bottom:1px solid #e3e8e4;
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
     position:sticky;
     top:0;
     z-index:100;
-    box-shadow:0 2px 10px #ddd;
 }
 
 .logo{
     display:flex;
     align-items:center;
     gap:10px;
-    color:#198754;
-    font-size:22px;
+    font-size:21px;
     font-weight:bold;
+    cursor:pointer;
 }
 
 .logo-icon{
     width:45px;
     height:45px;
-    border-radius:50%;
-    background:#198754;
-    color:white;
+    border-radius:14px;
+    background:#f47732;
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:23px;
+    font-size:24px;
 }
 
-.panier-btn{
-    background:#198754;
+.logo span{
+    color:#f47732;
+}
+
+.logout{
+    border:none;
+    background:#173d2b;
     color:white;
-    border:0;
-    padding:12px 18px;
+    padding:11px 17px;
     border-radius:10px;
-    cursor:pointer;
     font-weight:bold;
 }
 
-/* ================= ACCUEIL ================= */
+/* ACCUEIL */
 
 .hero{
-    background:linear-gradient(135deg,#087c49,#42b883);
-    color:white;
-    text-align:center;
-    padding:60px 7%;
+    min-height:650px;
+    padding:70px 9%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    background:#fffaf5;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.badge{
+    display:inline-block;
+    background:#fff0e2;
+    color:#dc6025;
+    padding:9px 14px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:bold;
 }
 
 .hero h1{
-    font-size:40px;
-    margin-bottom:15px;
+    font-size:58px;
+    line-height:1.05;
+    margin:22px 0;
+}
+
+.hero h1 span{
+    color:#f47732;
 }
 
 .hero p{
-    font-size:18px;
-    margin-bottom:25px;
+    color:#718078;
+    line-height:1.7;
+    font-size:17px;
 }
 
-.hero button{
-    background:white;
-    color:#198754;
-    border:0;
-    padding:14px 25px;
-    border-radius:10px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-/* ================= CATEGORIES ================= */
-
-.categories{
-    background:white;
-    padding:20px 6%;
+.hero-buttons{
     display:flex;
-    gap:10px;
-    overflow-x:auto;
+    gap:12px;
+    margin-top:28px;
+    flex-wrap:wrap;
 }
 
-.cat{
-    background:white;
-    border:1px solid #ddd;
-    padding:10px 18px;
-    border-radius:30px;
-    white-space:nowrap;
-    cursor:pointer;
+.hero-food{
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:#ffe8d2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:145px;
+}
+
+/* BOUTONS */
+
+.btn{
+    border:none;
+    padding:14px 20px;
+    border-radius:12px;
     font-weight:bold;
 }
 
-.cat.active,
-.cat:hover{
-    background:#198754;
+.orange{
+    background:#f47732;
     color:white;
 }
 
-/* ================= PRODUITS ================= */
-
-.produits-section{
-    padding:40px 6%;
+.green{
+    background:#173d2b;
+    color:white;
 }
 
-.produits-section h2{
-    text-align:center;
-    font-size:30px;
-    margin-bottom:30px;
+.gray{
+    background:#edf1ee;
+    color:#173d2b;
 }
 
-.produits{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
+.full{
+    width:100%;
 }
 
-.produit{
+/* LOGIN */
+
+.card{
+    max-width:470px;
+    margin:55px auto;
+    padding:35px;
     background:white;
-    border-radius:15px;
-    overflow:hidden;
-    box-shadow:0 4px 15px #ddd;
-    transition:.2s;
+    border-radius:25px;
+    box-shadow:0 20px 60px rgba(20,40,28,.08);
 }
 
-.produit:hover{
-    transform:translateY(-4px);
+.back{
+    border:none;
+    background:#edf1ee;
+    color:#173d2b;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:bold;
+    margin-bottom:25px;
 }
 
-.photo{
-    height:210px;
-    padding:10px;
-    background:#fafafa;
+.card-icon{
+    width:70px;
+    height:70px;
+    background:#fff3e7;
+    border-radius:20px;
     display:flex;
     justify-content:center;
     align-items:center;
+    font-size:34px;
+    margin-bottom:18px;
 }
 
-.photo img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
+.card h1{
+    font-size:32px;
 }
 
-.info{
-    padding:17px;
-}
-
-.categorie{
-    color:#777;
-    font-size:12px;
-    text-transform:uppercase;
-    margin-bottom:5px;
-}
-
-.info h3{
-    margin-bottom:8px;
-}
-
-.prix{
-    color:#198754;
-    font-size:19px;
-    font-weight:bold;
-    margin:12px 0;
-}
-
-.info button{
-    width:100%;
-    border:0;
-    background:#198754;
-    color:white;
-    padding:12px;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.info button:hover{
-    background:#146c43;
-}
-
-/* ================= PANIER ================= */
-
-.panier{
-    position:fixed;
-    right:-430px;
-    top:0;
-    width:420px;
-    height:100%;
-    background:white;
-    z-index:300;
-    box-shadow:-5px 0 20px #aaa;
-    padding:25px;
-    transition:.3s;
-    overflow-y:auto;
-}
-
-.panier.ouvert{
-    right:0;
-}
-
-.fermer{
-    float:right;
-    background:#dc3545;
-    color:white;
-    border:0;
-    padding:8px 12px;
-    border-radius:7px;
-    cursor:pointer;
-}
-
-.panier h2{
-    margin-bottom:25px;
-}
-
-.article{
-    display:flex;
-    gap:10px;
-    border-bottom:1px solid #ddd;
-    padding:15px 0;
-}
-
-.article img{
-    width:65px;
-    height:65px;
-    object-fit:contain;
-}
-
-.article-info{
-    flex:1;
-}
-
-.quantite{
-    display:flex;
-    align-items:center;
-    gap:7px;
-    margin-top:8px;
-}
-
-.quantite button{
-    width:28px;
-    height:28px;
-    border:0;
-    background:#198754;
-    color:white;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-.quantite .supprimer{
-    background:#dc3545;
-}
-
-.total{
-    color:#198754;
-    font-size:22px;
-    font-weight:bold;
-    margin:25px 0;
-}
-
-/* ================= PAIEMENT ================= */
-
-.paiement-box{
-    background:#f3e8ff;
-    border:2px solid #7b2cbf;
-    border-radius:12px;
-    padding:18px;
-    margin:20px 0;
-}
-
-.paiement-box h3{
-    color:#6a1b9a;
-    margin-bottom:10px;
-}
-
-.wave-numero{
-    background:white;
-    padding:14px;
-    border-radius:8px;
-    font-size:22px;
-    font-weight:bold;
-    text-align:center;
-    color:#6a1b9a;
-    margin:12px 0;
-}
-
-.paiement-box p{
+.subtitle{
+    color:#718078;
+    margin:9px 0 25px;
     line-height:1.5;
 }
 
-.confirmation{
+input,
+select,
+textarea{
     width:100%;
-    background:#6a1b9a;
-    color:white;
-    border:0;
     padding:14px;
-    border-radius:9px;
+    border:1px solid #dce3de;
+    border-radius:10px;
+    margin-bottom:14px;
+    outline:none;
+    background:white;
+}
+
+textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#f47732;
+}
+
+.message{
+    text-align:center;
+    margin-top:14px;
+    font-size:13px;
     font-weight:bold;
-    cursor:pointer;
-    margin-top:12px;
 }
 
-.confirmation:hover{
-    background:#4a1475;
+.link{
+    width:100%;
+    border:none;
+    background:none;
+    color:#e06627;
+    margin-top:15px;
+    font-weight:bold;
 }
 
-/* ================= FORMULAIRE ================= */
+/* DASHBOARD */
 
-.commande{
-    border-top:1px solid #ddd;
-    padding-top:20px;
+.dashboard{
+    max-width:1100px;
+    margin:auto;
+    padding:45px 20px;
 }
 
-.commande h3{
+.dashboard-header{
+    padding:30px;
+    border-radius:25px;
+    background:linear-gradient(120deg,#173d2b,#2e6248);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.dashboard-header small{
+    opacity:.7;
+    font-weight:bold;
+}
+
+.dashboard-header h1{
+    margin:8px 0;
+    font-size:35px;
+}
+
+.dashboard-header p{
+    opacity:.75;
+}
+
+.profile{
+    width:65px;
+    height:65px;
+    border-radius:18px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin:30px 0 18px;
+}
+
+.section-title h2{
+    font-size:24px;
+}
+
+.section-title p{
+    color:#718078;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.add{
+    border:none;
+    background:#f47732;
+    color:white;
+    padding:11px 15px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+/* ENFANTS */
+
+.child-card,
+.cantine-child,
+.menu-card,
+.notification{
+    background:white;
+    border:1px solid #e2e8e4;
+    border-radius:20px;
+    padding:22px;
     margin-bottom:15px;
 }
 
-.commande input,
-.commande textarea{
-    width:100%;
+.child-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.avatar{
+    width:55px;
+    height:55px;
+    border-radius:15px;
+    background:#fff0e1;
+    color:#dc6025;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:23px;
+}
+
+.child-info{
+    flex:1;
+}
+
+.child-info h3{
+    margin-bottom:5px;
+}
+
+.child-info small,
+.cantine-child small{
+    color:#718078;
+}
+
+.status{
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.status-green{
+    background:#e9f8ee;
+    color:#287848;
+}
+
+.status-red{
+    background:#ffe9e6;
+    color:#c3443d;
+}
+
+.status-yellow{
+    background:#fff5d9;
+    color:#a87508;
+}
+
+.actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.actions button{
     padding:12px;
-    margin-bottom:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
+    border-radius:10px;
+    font-weight:bold;
 }
 
-.commande textarea{
-    height:80px;
-    resize:none;
+.eat{
+    border:1px solid #7cc091;
+    background:#e9f8ee;
+    color:#287848;
 }
 
-/* ================= FOOTER ================= */
+.noeat{
+    border:1px solid #e38a82;
+    background:#fff0ee;
+    color:#c3443d;
+}
+
+/* NOTIFICATIONS */
+
+.notification{
+    border-left:5px solid #f47732;
+}
+
+.notification-head{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.notification-date{
+    color:#718078;
+    font-size:11px;
+}
+
+.notification-message{
+    margin-top:10px;
+    line-height:1.5;
+}
+
+.remark{
+    background:#f5f7f5;
+    border-radius:10px;
+    padding:12px;
+    margin-top:10px;
+    font-size:13px;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.stat{
+    background:white;
+    border:1px solid #e2e8e4;
+    border-radius:18px;
+    padding:22px;
+}
+
+.stat-number{
+    font-size:30px;
+    font-weight:bold;
+    color:#173d2b;
+}
+
+.stat p{
+    color:#718078;
+    margin-top:5px;
+    font-size:13px;
+}
+
+/* CANTINE */
+
+.cantine-child-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.cantine-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:15px;
+}
+
+.cantine-actions button{
+    border:none;
+    padding:10px 12px;
+    border-radius:9px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+.ate{
+    background:#e7f7ec;
+    color:#287848;
+}
+
+.didnot{
+    background:#ffe9e6;
+    color:#c3443d;
+}
+
+.partial{
+    background:#fff5d9;
+    color:#a87508;
+}
+
+.note{
+    background:#edf1ee;
+    color:#173d2b;
+}
+
+.alert{
+    background:#fff0ee;
+    border:1px solid #f1b2ac;
+    border-radius:20px;
+    padding:22px;
+    margin-bottom:20px;
+}
+
+.alert h3{
+    color:#b63e36;
+    margin-bottom:8px;
+}
+
+.alert-item{
+    background:white;
+    padding:13px;
+    border-radius:12px;
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:500;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:450px;
+    background:white;
+    padding:30px;
+    border-radius:22px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:15px;
+    border:none;
+    background:#edf1ee;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    font-size:20px;
+}
+
+/* FOOTER */
 
 footer{
-    background:#222;
+    background:#12291e;
     color:white;
     text-align:center;
     padding:30px;
-    margin-top:30px;
 }
 
-/* ================= MOBILE ================= */
-
-@media(max-width:1000px){
-
-    .produits{
-        grid-template-columns:repeat(3,1fr);
-    }
-
+footer p{
+    color:#a9b8ae;
+    margin-top:7px;
 }
 
-@media(max-width:700px){
+/* MOBILE */
 
-    .produits{
-        grid-template-columns:repeat(2,1fr);
-        gap:10px;
+@media(max-width:800px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
     }
 
     .hero h1{
-        font-size:30px;
+        font-size:43px;
+    }
+
+    .hero-food{
+        width:260px;
+        height:260px;
+        font-size:110px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
     }
 
 }
 
-@media(max-width:500px){
+@media(max-width:600px){
 
-    .panier{
-        width:100%;
-        right:-100%;
+    header{
+        padding:0 4%;
     }
 
-    .photo{
-        height:150px;
+    .logo{
+        font-size:17px;
     }
 
-    .info{
-        padding:10px;
+    .card{
+        margin:30px 15px;
+        padding:25px;
+    }
+
+    .actions{
+        grid-template-columns:1fr;
+    }
+
+    .cantine-child-top{
+        flex-direction:column;
+        align-items:flex-start;
     }
 
 }
-
 </style>
-
 </head>
-
 
 <body>
 
-
-<!-- ================= HEADER ================= -->
-
 <header>
 
-<div class="logo">
+    <div class="logo" onclick="showPage('home')">
 
-<div class="logo-icon">
-🛒
-</div>
+        <div class="logo-icon">
+            🍽️
+        </div>
 
-MAMAN DIBY
+        GSE <span>Délice</span>
 
-</div>
+    </div>
 
-<button class="panier-btn"
-onclick="ouvrirPanier()">
+    <button
+        id="logoutBtn"
+        class="logout hidden"
+        onclick="logout()">
 
-🛒 Panier
-(<span id="nombrePanier">0</span>)
+        🚪 Déconnexion
 
-</button>
+    </button>
 
 </header>
 
 
-<!-- ================= ACCUEIL ================= -->
+<!-- ACCUEIL -->
 
-<section class="hero">
+<section id="home" class="page active">
 
-<h1>
-Bienvenue chez Boutique Maman Diby 🛒
-</h1>
+    <div class="hero">
 
-<p>
-Votre supérette en ligne en Côte d'Ivoire.
-<br>
-Commandez vos produits et faites-vous livrer.
-</p>
+        <div class="hero-content">
 
-<button
-onclick="document.getElementById('produits').scrollIntoView()">
+            <span class="badge">
+                🍛 CANTINE SCOLAIRE
+            </span>
 
-Voir les produits
+            <h1>
+                Bienvenue sur
+                <span>GSE Délice</span>
+            </h1>
 
-</button>
+            <p>
+                Une plateforme permettant aux parents
+                de suivre les repas de leurs enfants
+                et à la cantine de communiquer
+                facilement avec les familles.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="btn orange"
+                    onclick="showPage('login')">
+
+                    👨‍👩‍👧 Espace Parent
+
+                </button>
+
+                <button
+                    class="btn green"
+                    onclick="showPage('cantineLogin')">
+
+                    👩‍🍳 Espace Cantine
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-food">
+            🍛
+        </div>
+
+    </div>
 
 </section>
 
 
-<!-- ================= CATEGORIES ================= -->
+<!-- LOGIN PARENT -->
 
-<div class="categories">
+<section id="login" class="page">
 
-<button class="cat active"
-onclick="filtrer('Tous',this)">
-🛒 Tous
-</button>
+    <div class="card">
 
-<button class="cat"
-onclick="filtrer('Riz',this)">
-🍚 Riz
-</button>
+        <button
+            class="back"
+            onclick="showPage('home')">
 
-<button class="cat"
-onclick="filtrer('Huiles',this)">
-🫗 Huiles
-</button>
+            ← Retour
 
-<button class="cat"
-onclick="filtrer('Pâtes',this)">
-🍝 Pâtes
-</button>
+        </button>
 
-<button class="cat"
-onclick="filtrer('Épicerie',this)">
-🛒 Épicerie
-</button>
+        <div class="card-icon">
+            👨‍👩‍👧
+        </div>
 
-<button class="cat"
-onclick="filtrer('Boissons',this)">
-🥤 Boissons
-</button>
+        <h1>Espace Parent</h1>
 
-<button class="cat"
-onclick="filtrer('Bébé',this)">
-👶 Bébé
-</button>
+        <p class="subtitle">
+            Connectez-vous à votre espace.
+        </p>
 
-<button class="cat"
-onclick="filtrer('Maison',this)">
-🏠 Maison
-</button>
+        <input
+            id="parentName"
+            type="text"
+            placeholder="Votre nom">
 
-</div>
+        <input
+            id="parentPassword"
+            type="password"
+            placeholder="Votre mot de passe">
+
+        <button
+            class="btn orange full"
+            onclick="loginParent()">
+
+            🔐 Se connecter
+
+        </button>
+
+        <button
+            class="link"
+            onclick="showPage('register')">
+
+            Créer un compte parent
+
+        </button>
+
+        <div id="parentMessage" class="message"></div>
+
+    </div>
+
+</section>
 
 
-<!-- ================= PRODUITS ================= -->
+<!-- INSCRIPTION -->
 
-<section class="produits-section"
-id="produits">
+<section id="register" class="page">
 
-<h2>
-🛍️ Nos produits
-</h2>
+    <div class="card">
+
+        <button
+            class="back"
+            onclick="showPage('login')">
+
+            ← Retour
+
+        </button>
+
+        <div class="card-icon">
+            ✨
+        </div>
+
+        <h1>Créer un compte</h1>
+
+        <p class="subtitle">
+            Créez votre compte parent.
+        </p>
+
+        <input
+            id="newParentName"
+            placeholder="Nom et prénom">
+
+        <input
+            id="newParentPassword"
+            type="password"
+            placeholder="Mot de passe">
+
+        <input
+            id="newParentPassword2"
+            type="password"
+            placeholder="Confirmer le mot de passe">
+
+        <button
+            class="btn orange full"
+            onclick="registerParent()">
+
+            ✅ Créer mon compte
+
+        </button>
+
+        <div id="registerMessage" class="message"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ESPACE PARENT -->
+
+<section id="parent" class="page">
+
+    <div class="dashboard">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <small>ESPACE PARENT</small>
+
+                <h1>
+                    Bonjour
+                    <span id="parentWelcome"></span>
+                </h1>
+
+                <p>
+                    Suivez les repas de vos enfants.
+                </p>
+
+            </div>
+
+            <div class="profile">
+                👤
+            </div>
+
+        </div>
+
+
+        <div class="section-title">
+
+            <div>
+                <h2>🔔 Notifications</h2>
+
+                <p>
+                    Les messages envoyés par la cantine.
+                </p>
+            </div>
+
+        </div>
+
+        <div id="notifications"></div>
+
+
+        <div class="section-title">
+
+            <div>
+                <h2>👦 Mes enfants</h2>
+
+                <p>
+                    Indiquez si votre enfant mange à la cantine.
+                </p>
+            </div>
+
+            <button
+                class="add"
+                onclick="openChildModal()">
+
+                + Ajouter
+
+            </button>
+
+        </div>
+
+        <div id="children"></div>
+
+
+        <div class="section-title">
+
+            <div>
+                <h2>🍛 Menus</h2>
+
+                <p>
+                    Menus proposés par la cantine.
+                </p>
+            </div>
+
+        </div>
+
+        <div id="parentMenus"></div>
+
+    </div>
+
+</section>
+
+
+<!-- LOGIN CANTINE -->
+
+<section id="cantineLogin" class="page">
+
+    <div class="card">
+
+        <button
+            class="back"
+            onclick="showPage('home')">
+
+            ← Retour
+
+        </button>
+
+        <div class="card-icon">
+            👩‍🍳
+        </div>
+
+        <h1>Espace Cantine</h1>
+
+        <p class="subtitle">
+            Connectez-vous à l'espace de gestion de la cantine.
+        </p>
+
+        <input
+            id="cantineUser"
+            type="text"
+            placeholder="Nom utilisateur"
+            autocomplete="username">
+
+        <input
+            id="cantinePass"
+            type="password"
+            placeholder="Mot de passe"
+            autocomplete="current-password">
+
+        <button
+            class="btn green full"
+            onclick="loginCantine()">
+
+            🔐 Se connecter
+
+        </button>
+
+        <div
+            id="cantineMessage"
+            class="message">
+        </div>
+
+        <p style="
+            text-align:center;
+            margin-top:20px;
+            color:#718078;
+            font-size:12px;
+        ">
+
+            Identifiants de test :
+            <b>cantine</b> /
+            <b>GSE2026</b>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ESPACE CANTINE -->
+
+<section id="cantine" class="page">
+
+    <div class="dashboard">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <small>ESPACE CANTINE</small>
+
+                <h1>
+                    Gestion de la cantine 👩‍🍳
+                </h1>
+
+                <p>
+                    Suivez les repas et informez les parents.
+                </p>
+
+            </div>
+
+            <div class="profile">
+                🍛
+            </div>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div
+                    class="stat-number"
+                    id="total">
+                    0
+                </div>
+
+                <p>
+                    Enfants
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <div
+                    class="stat-number"
+                    id="willEat">
+                    0
+                </div>
+
+                <p>
+                    Doivent manger
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <div
+                    class="stat-number"
+                    id="willNotEat">
+                    0
+                </div>
+
+                <p>
+                    Ne mangent pas
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    🔔 Signalements des parents
+                </h2>
+
+                <p>
+                    Les enfants qui ne mangeront pas.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div id="alerts"></div>
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    👦 Suivi des repas
+                </h2>
+
+                <p>
+                    Confirmez ce qui s'est réellement passé.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div id="cantineChildren"></div>
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    🍛 Menus
+                </h2>
+
+                <p>
+                    Ajoutez les repas de la cantine.
+                </p>
+
+            </div>
+
+            <button
+                class="add"
+                onclick="openMenuModal()">
+
+                + Ajouter
+
+            </button>
+
+        </div>
+
+        <div id="cantineMenus"></div>
+
+    </div>
+
+</section>
+
+
+<!-- MODAL ENFANT -->
 
 <div
-class="produits"
-id="listeProduits">
-</div>
+    id="childModal"
+    class="modal">
 
-</section>
+    <div class="modal-box">
 
+        <button
+            class="close"
+            onclick="closeChildModal()">
 
-<!-- ================= PANIER ================= -->
+            ×
 
-<div class="panier"
-id="panier">
+        </button>
 
-<button
-class="fermer"
-onclick="fermerPanier()">
-X
-</button>
+        <h2>
+            👦 Ajouter un enfant
+        </h2>
 
-<h2>
-🛒 Votre panier
-</h2>
+        <br>
 
-<div id="articles"></div>
+        <input
+            id="childName"
+            placeholder="Nom et prénom">
 
-<div class="total">
+        <input
+            id="childMatricule"
+            placeholder="Matricule">
 
-Total :
-<span id="total">0</span>
-FCFA
+        <select id="childClass">
 
-</div>
+            <option value="">
+                Choisir la classe
+            </option>
 
+            <option>6e</option>
+            <option>5e</option>
+            <option>4e</option>
+            <option>3e</option>
+            <option>2nde</option>
+            <option>1ère</option>
+            <option>Terminale</option>
 
-<!-- ================= INFORMATIONS CLIENT ================= -->
+        </select>
 
-<div class="commande">
+        <button
+            class="btn orange full"
+            onclick="saveChild()">
 
-<h3>
-📦 Informations de livraison
-</h3>
+            Enregistrer
 
-<input
-id="nom"
-type="text"
-placeholder="Votre nom"
->
+        </button>
 
-<input
-id="telephone"
-type="tel"
-placeholder="Votre numéro de téléphone"
->
-
-<textarea
-id="adresse"
-placeholder="Votre adresse de livraison"
-></textarea>
-
-
-<!-- ================= WAVE ================= -->
-
-<div class="paiement-box">
-
-<h3>
-🟣 Paiement obligatoire par Wave
-</h3>
-
-<p>
-Pour recevoir votre commande,
-vous devez effectuer le paiement
-avant la livraison.
-</p>
-
-<p>
-Envoyez exactement le montant
-affiché ci-dessus au numéro Wave :
-</p>
-
-<div class="wave-numero">
-
-01 41 24 64 03
-
-</div>
-
-<p>
-Après avoir effectué le paiement,
-cliquez sur le bouton ci-dessous.
-</p>
-
-<button
-class="confirmation"
-onclick="confirmerPaiement()">
-
-✅ J'ai effectué le paiement Wave
-
-</button>
-
-</div>
-
-</div>
+    </div>
 
 </div>
 
 
-<!-- ================= FOOTER ================= -->
+<!-- MODAL MENU -->
+
+<div
+    id="menuModal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeMenuModal()">
+
+            ×
+
+        </button>
+
+        <h2>
+            🍛 Ajouter un menu
+        </h2>
+
+        <br>
+
+        <input
+            id="menuDate"
+            type="date">
+
+        <input
+            id="menuPlat"
+            placeholder="Plat principal">
+
+        <input
+            id="menuAccompagnement"
+            placeholder="Accompagnement">
+
+        <input
+            id="menuDessert"
+            placeholder="Dessert">
+
+        <input
+            id="menuBoisson"
+            placeholder="Boisson">
+
+        <button
+            class="btn green full"
+            onclick="saveMenu()">
+
+            Publier le menu
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL SIGNALEMENT -->
+
+<div
+    id="reportModal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeReportModal()">
+
+            ×
+
+        </button>
+
+        <h2>
+            📝 Signaler le repas
+        </h2>
+
+        <p
+            id="reportChildName"
+            style="
+                color:#718078;
+                margin:10px 0 20px;
+            ">
+        </p>
+
+        <select id="reportStatus">
+
+            <option value="ate">
+                🟢 A mangé
+            </option>
+
+            <option value="didnot">
+                🔴 N'a pas mangé
+            </option>
+
+            <option value="partial">
+                🟠 A mangé une partie
+            </option>
+
+        </select>
+
+        <textarea
+            id="reportRemark"
+            placeholder="Remarque pour le parent...">
+        </textarea>
+
+        <button
+            class="btn orange full"
+            onclick="sendReport()">
+
+            📩 Envoyer au parent
+
+        </button>
+
+    </div>
+
+</div>
+
 
 <footer>
 
-<h3>
-🛒 Boutique Maman Diby
-</h3>
+    <strong>
+        🍽️ GSE Délice
+    </strong>
 
-<p>
-Vos courses simplement.
-Nous préparons et livrons vos commandes.
-</p>
-
-<br>
-
-<p>
-🟣 Paiement par Wave avant livraison
-</p>
-
-<br>
-
-<p>
-© 2026 Boutique Maman Diby
-</p>
+    <p>
+        La cantine scolaire connectée.
+    </p>
 
 </footer>
 
 
 <script>
 
+/* =========================================
+   DONNÉES
+========================================= */
 
-/* ==================================================
-   PRODUITS
-================================================== */
+let parents =
+JSON.parse(
+    localStorage.getItem("gse_parents")
+) || [];
 
-const produits = [
+let children =
+JSON.parse(
+    localStorage.getItem("gse_children")
+) || [];
 
-/* RIZ */
+let menus =
+JSON.parse(
+    localStorage.getItem("gse_menus")
+) || [];
 
-{
-id:1,
-nom:"Riz Maman 5 kg",
-prix:3500,
-categorie:"Riz",
-image:"https://ekco-ci.com/ecommerce/wp-content/uploads/2024/10/1-25-5.jpg"
-},
+let notifications =
+JSON.parse(
+    localStorage.getItem("gse_notifications")
+) || [];
 
-{
-id:2,
-nom:"Riz Maman 22,5 kg",
-prix:12900,
-categorie:"Riz",
-image:"https://ekco-ci.com/ecommerce/wp-content/uploads/2024/10/1-25-5.jpg"
-},
+let currentParent=null;
 
-{
-id:3,
-nom:"Riz Maman 25 kg",
-prix:14500,
-categorie:"Riz",
-image:"https://ekco-ci.com/ecommerce/wp-content/uploads/2024/10/1-25-5.jpg"
-},
+let selectedChild=null;
 
 
-/* HUILE */
+/* =========================================
+   NAVIGATION
+========================================= */
 
-{
-id:4,
-nom:"Huile Dinor 90 cl",
-prix:1200,
-categorie:"Huiles",
-image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
-},
+function showPage(id){
 
-{
-id:5,
-nom:"Huile Dinor 1,5 L",
-prix:1775,
-categorie:"Huiles",
-image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
-},
+    document
+    .querySelectorAll(".page")
+    .forEach(page=>{
+        page.classList.remove("active");
+    });
 
-{
-id:6,
-nom:"Huile Dinor 3 L",
-prix:3750,
-categorie:"Huiles",
-image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
-},
+    document
+    .getElementById(id)
+    .classList.add("active");
 
-{
-id:7,
-nom:"Huile Dinor 5 L",
-prix:6100,
-categorie:"Huiles",
-image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
-},
-
-
-/* PATES */
-
-{
-id:8,
-nom:"Spaghetti 500 g",
-prix:700,
-categorie:"Pâtes",
-image:"https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:9,
-nom:"Macaroni",
-prix:700,
-categorie:"Pâtes",
-image:"https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:10,
-nom:"Vermicelle",
-prix:700,
-categorie:"Pâtes",
-image:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80"
-},
-
-
-/* EPICERIE */
-
-{
-id:11,
-nom:"Sucre en poudre 1 kg",
-prix:900,
-categorie:"Épicerie",
-image:"https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:12,
-nom:"Sucre en carrés",
-prix:1000,
-categorie:"Épicerie",
-image:"https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:13,
-nom:"Sel 1 kg",
-prix:300,
-categorie:"Épicerie",
-image:"https://images.unsplash.com/photo-1518110925495-5fe2c7d5f4f0?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:14,
-nom:"Farine 1 kg",
-prix:900,
-categorie:"Épicerie",
-image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:15,
-nom:"Tomate concentrée",
-prix:500,
-categorie:"Épicerie",
-image:"https://images.unsplash.com/photo-1561136594-7f68413baa99?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:16,
-nom:"Lait en poudre",
-prix:1500,
-categorie:"Épicerie",
-image:"https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80"
-},
-
-
-/* NESCAFE */
-
-{
-id:17,
-nom:"Nescafé",
-prix:1500,
-categorie:"Épicerie",
-image:"https://m.media-amazon.com/images/I/71Qwq7V5ZJL._SL1500_.jpg"
-},
-
-
-/* BISCUIT TEST */
-
-{
-id:18,
-nom:"Biscuit TEST",
-prix:50,
-categorie:"Épicerie",
-image:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
-},
-
-
-/* BOISSONS */
-
-{
-id:19,
-nom:"Eau minérale",
-prix:500,
-categorie:"Boissons",
-image:"https://images.unsplash.com/photo-1564419320461-6870880221ad?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:20,
-nom:"Jus de fruits",
-prix:1000,
-categorie:"Boissons",
-image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:21,
-nom:"Boisson gazeuse",
-prix:500,
-categorie:"Boissons",
-image:"https://images.unsplash.com/photo-1629203849820-fdd70d49c38e?auto=format&fit=crop&w=600&q=80"
-},
-
-
-/* BEBE */
-
-{
-id:22,
-nom:"Cerelac 200 g",
-prix:1230,
-categorie:"Bébé",
-image:"https://m.media-amazon.com/images/I/71Z4hLQ2Y9L._SL1500_.jpg"
-},
-
-{
-id:23,
-nom:"Cerelac 400 g",
-prix:3160,
-categorie:"Bébé",
-image:"https://m.media-amazon.com/images/I/71X9Z9jYQBL._SL1500_.jpg"
-},
-
-{
-id:24,
-nom:"Couches bébé Taille 3",
-prix:3300,
-categorie:"Bébé",
-image:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:25,
-nom:"Couches bébé Taille 4",
-prix:3500,
-categorie:"Bébé",
-image:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:26,
-nom:"Couches bébé Taille 5",
-prix:4000,
-categorie:"Bébé",
-image:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80"
-},
-
-
-/* MAISON */
-
-{
-id:27,
-nom:"Savon",
-prix:600,
-categorie:"Maison",
-image:"https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:28,
-nom:"Liquide vaisselle",
-prix:1500,
-categorie:"Maison",
-image:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:29,
-nom:"Papier toilette",
-prix:2000,
-categorie:"Maison",
-image:"https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=600&q=80"
+    window.scrollTo(0,0);
 }
 
-];
+
+/* =========================================
+   INSCRIPTION PARENT
+========================================= */
+
+function registerParent(){
+
+    const name=
+        document
+        .getElementById("newParentName")
+        .value
+        .trim();
+
+    const password=
+        document
+        .getElementById("newParentPassword")
+        .value;
+
+    const password2=
+        document
+        .getElementById("newParentPassword2")
+        .value;
+
+    const message=
+        document
+        .getElementById("registerMessage");
 
 
-let panier=[];
+    if(!name || !password || !password2){
+
+        message.style.color="#c3443d";
+
+        message.innerText=
+        "❌ Remplissez tous les champs.";
+
+        return;
+    }
 
 
-/* ==================================================
-   AFFICHER LES PRODUITS
-================================================== */
+    if(password!==password2){
 
-function afficherProduits(liste=produits){
+        message.style.color="#c3443d";
 
-let zone=document.getElementById("listeProduits");
+        message.innerText=
+        "❌ Les mots de passe sont différents.";
 
-zone.innerHTML="";
+        return;
+    }
 
-liste.forEach(p=>{
 
-zone.innerHTML+=`
+    if(
+        parents.some(
+            p =>
+            p.name.toLowerCase()===
+            name.toLowerCase()
+        )
+    ){
 
-<div class="produit">
+        message.style.color="#c3443d";
 
-<div class="photo">
+        message.innerText=
+        "❌ Ce compte existe déjà.";
 
-<img
-src="${p.image}"
-alt="${p.nom}"
-onerror="this.src='https://placehold.co/500x400?text=Produit'"
->
+        return;
+    }
 
-</div>
 
-<div class="info">
+    parents.push({
 
-<div class="categorie">
-${p.categorie}
-</div>
+        id:Date.now().toString(),
 
-<h3>
-${p.nom}
-</h3>
+        name:name,
 
-<div class="prix">
-${p.prix.toLocaleString("fr-FR")} FCFA
-</div>
+        password:password
 
-<button onclick="ajouter(${p.id})">
-🛒 Ajouter au panier
-</button>
+    });
 
-</div>
 
-</div>
+    localStorage.setItem(
+        "gse_parents",
+        JSON.stringify(parents)
+    );
 
-`;
 
-});
+    message.style.color="#287848";
+
+    message.innerText=
+    "✅ Compte créé !";
+
+
+    setTimeout(
+        ()=>{
+            showPage("login");
+        },
+        1000
+    );
 
 }
 
 
-/* ==================================================
-   AJOUTER
-================================================== */
+/* =========================================
+   CONNEXION PARENT
+========================================= */
 
-function ajouter(id){
+function loginParent(){
 
-let produit=produits.find(p=>p.id===id);
+    const name=
+        document
+        .getElementById("parentName")
+        .value
+        .trim();
 
-let existe=panier.find(p=>p.id===id);
+    const password=
+        document
+        .getElementById("parentPassword")
+        .value;
 
-if(existe){
-
-existe.quantite++;
-
-}else{
-
-panier.push({
-
-...produit,
-
-quantite:1
-
-});
-
-}
-
-afficherPanier();
-
-ouvrirPanier();
-
-}
+    const message=
+        document
+        .getElementById("parentMessage");
 
 
-/* ==================================================
-   PANIER
-================================================== */
+    const parent=
+        parents.find(
+            p =>
+            p.name.toLowerCase()===
+            name.toLowerCase() &&
+            p.password===password
+        );
 
-function afficherPanier(){
 
-let zone=document.getElementById("articles");
+    if(!parent){
 
-zone.innerHTML="";
+        message.style.color="#c3443d";
 
-let total=0;
+        message.innerText=
+        "❌ Nom ou mot de passe incorrect.";
 
-let nombre=0;
+        return;
+    }
 
-panier.forEach(p=>{
 
-let sousTotal=p.prix*p.quantite;
+    currentParent=parent;
 
-total+=sousTotal;
 
-nombre+=p.quantite;
+    document
+    .getElementById("logoutBtn")
+    .classList
+    .remove("hidden");
 
-zone.innerHTML+=`
 
-<div class="article">
+    document
+    .getElementById("parentWelcome")
+    .innerText=parent.name;
 
-<img
-src="${p.image}"
-alt="${p.nom}"
->
 
-<div class="article-info">
+    loadParent();
 
-<strong>
-${p.nom}
-</strong>
-
-<br>
-
-${sousTotal.toLocaleString("fr-FR")}
-FCFA
-
-<div class="quantite">
-
-<button onclick="moins(${p.id})">
-−
-</button>
-
-<span>
-${p.quantite}
-</span>
-
-<button onclick="plus(${p.id})">
-+
-</button>
-
-<button
-class="supprimer"
-onclick="supprimer(${p.id})">
-🗑️
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-if(panier.length===0){
-
-zone.innerHTML=
-"<p>Votre panier est vide.</p>";
-
-}
-
-document.getElementById("total").textContent=
-total.toLocaleString("fr-FR");
-
-document.getElementById("nombrePanier").textContent=
-nombre;
+    showPage("parent");
 
 }
 
 
-/* ==================================================
-   QUANTITES
-================================================== */
+/* =========================================
+   CONNEXION CANTINE CORRIGÉE
+========================================= */
 
-function plus(id){
+function loginCantine(){
 
-let p=panier.find(x=>x.id===id);
+    const user=
+        document
+        .getElementById("cantineUser")
+        .value
+        .trim()
+        .toLowerCase();
 
-p.quantite++;
+    const password=
+        document
+        .getElementById("cantinePass")
+        .value
+        .trim();
 
-afficherPanier();
-
-}
-
-
-function moins(id){
-
-let p=panier.find(x=>x.id===id);
-
-p.quantite--;
-
-if(p.quantite<=0){
-
-supprimer(id);
-
-return;
-
-}
-
-afficherPanier();
-
-}
+    const message=
+        document
+        .getElementById("cantineMessage");
 
 
-function supprimer(id){
+    /*
+       IDENTIFIANTS CANTINE
+       --------------------
+       utilisateur : cantine
+       mot de passe : GSE2026
+    */
 
-panier=panier.filter(p=>p.id!==id);
 
-afficherPanier();
+    if(
+        user==="cantine" &&
+        password==="GSE2026"
+    ){
 
-}
+        message.style.color="#287848";
+
+        message.innerText=
+        "✅ Connexion réussie !";
 
 
-/* ==================================================
-   FILTRE
-================================================== */
+        document
+        .getElementById("logoutBtn")
+        .classList
+        .remove("hidden");
 
-function filtrer(categorie,bouton){
 
-document
-.querySelectorAll(".cat")
-.forEach(x=>x.classList.remove("active"));
+        setTimeout(
+            ()=>{
+                loadCantine();
+                showPage("cantine");
+            },
+            400
+        );
 
-bouton.classList.add("active");
 
-if(categorie==="Tous"){
+        return;
+    }
 
-afficherProduits(produits);
 
-}else{
+    message.style.color="#c3443d";
 
-afficherProduits(
-produits.filter(
-p=>p.categorie===categorie
-)
-);
-
-}
+    message.innerText=
+    "❌ Identifiants incorrects. Utilisez cantine / GSE2026.";
 
 }
 
 
-/* ==================================================
-   PANIER OUVRIR / FERMER
-================================================== */
+/* =========================================
+   DÉCONNEXION
+========================================= */
 
-function ouvrirPanier(){
+function logout(){
 
-document
-.getElementById("panier")
-.classList.add("ouvert");
+    currentParent=null;
 
-}
+    selectedChild=null;
 
-function fermerPanier(){
-
-document
-.getElementById("panier")
-.classList.remove("ouvert");
-
-}
+    document
+    .getElementById("logoutBtn")
+    .classList
+    .add("hidden");
 
 
-/* ==================================================
-   CONFIRMATION DU PAIEMENT WAVE
-================================================== */
+    document
+    .getElementById("cantineUser")
+    .value="";
 
-function confirmerPaiement(){
+    document
+    .getElementById("cantinePass")
+    .value="";
 
-if(panier.length===0){
 
-alert(
-"Votre panier est vide."
-);
-
-return;
+    showPage("home");
 
 }
 
-let nom=
-document.getElementById("nom")
-.value
-.trim();
 
-let telephone=
-document.getElementById("telephone")
-.value
-.trim();
+/* =========================================
+   ENFANT
+========================================= */
 
-let adresse=
-document.getElementById("adresse")
-.value
-.trim();
+function openChildModal(){
+
+    document
+    .getElementById("childModal")
+    .classList
+    .add("show");
+
+}
+
+function closeChildModal(){
+
+    document
+    .getElementById("childModal")
+    .classList
+    .remove("show");
+
+}
 
 
-if(
-nom==="" ||
-telephone==="" ||
-adresse===""
+function saveChild(){
+
+    const name=
+        document
+        .getElementById("childName")
+        .value
+        .trim();
+
+    const matricule=
+        document
+        .getElementById("childMatricule")
+        .value
+        .trim();
+
+    const classe=
+        document
+        .getElementById("childClass")
+        .value;
+
+
+    if(!name || !matricule || !classe){
+
+        alert(
+            "Veuillez remplir toutes les informations."
+        );
+
+        return;
+    }
+
+
+    children.push({
+
+        id:Date.now().toString(),
+
+        parentId:currentParent.id,
+
+        name:name,
+
+        matricule:matricule,
+
+        classe:classe,
+
+        parentStatus:"eat",
+
+        cantineStatus:"waiting",
+
+        lastReport:null
+
+    });
+
+
+    saveChildren();
+
+    closeChildModal();
+
+    loadParent();
+
+}
+
+
+/* =========================================
+   PARENT MANGE / NE MANGE PAS
+========================================= */
+
+function parentStatus(
+    childId,
+    status
 ){
 
-alert(
-"Veuillez remplir votre nom, téléphone et adresse avant de confirmer le paiement."
-);
-
-return;
-
-}
+    const child=
+        children.find(
+            c=>c.id===childId
+        );
 
 
-/* CALCUL DU TOTAL */
-
-let total=0;
-
-panier.forEach(p=>{
-
-total+=p.prix*p.quantite;
-
-});
+    if(!child){
+        return;
+    }
 
 
-/* MESSAGE */
-
-let message=
-"🛒 *NOUVELLE COMMANDE - BOUTIQUE MAMAN DIBY*%0A%0A";
-
-message+=
-"👤 Client : "+
-encodeURIComponent(nom)+
-"%0A";
-
-message+=
-"📞 Téléphone : "+
-encodeURIComponent(telephone)+
-"%0A";
-
-message+=
-"📍 Adresse : "+
-encodeURIComponent(adresse)+
-"%0A%0A";
-
-message+=
-"🟣 *PAIEMENT WAVE*%0A";
-
-message+=
-"Numéro Wave : 01 41 24 64 03%0A";
-
-message+=
-"💰 Montant à payer : "+
-total.toLocaleString("fr-FR")+
-" FCFA%0A";
-
-message+=
-"✅ Client indique avoir effectué le paiement.%0A%0A";
-
-message+=
-"🧺 *PRODUITS :*%0A";
+    child.parentStatus=status;
 
 
-panier.forEach(p=>{
-
-let sousTotal=
-p.prix*p.quantite;
-
-message+=
-"• "+
-encodeURIComponent(p.nom)+
-" x"+
-p.quantite+
-" = "+
-sousTotal.toLocaleString("fr-FR")+
-" FCFA%0A";
-
-});
+    saveChildren();
 
 
-message+=
-"%0A💰 *TOTAL : "+
-total.toLocaleString("fr-FR")+
-" FCFA*";
+    loadParent();
 
 
-/*
-==========================================
-NUMERO WHATSAPP DE MAMAN DIBY
-==========================================
+    if(status==="eat"){
 
-IMPORTANT :
+        alert(
+            "🟢 La cantine est informée que votre enfant mangera."
+        );
 
-Le numéro que tu m'as donné
-01 41 24 64 03 est le numéro Wave.
+    }else{
 
-Il faut mettre ici le numéro
-WhatsApp de Maman Diby.
+        alert(
+            "🔴 La cantine est informée que votre enfant ne mangera pas."
+        );
 
-Exemple :
-
-2250141246493
-
-*/
-
-let numeroWhatsApp=
-"2250000000000";
-
-
-let url=
-"https://wa.me/"+
-numeroWhatsApp+
-"?text="+
-message;
-
-
-/* OUVRIR WHATSAPP */
-
-window.open(
-url,
-"_blank"
-);
+    }
 
 }
 
 
-/* ==================================================
-   DEMARRAGE
-================================================== */
+/* =========================================
+   CHARGER ESPACE PARENT
+========================================= */
 
-afficherProduits();
+function loadParent(){
 
-afficherPanier();
+    loadParentChildren();
+
+    loadNotifications();
+
+    loadParentMenus();
+
+}
+
+
+/* =========================================
+   ENFANTS PARENT
+========================================= */
+
+function loadParentChildren(){
+
+    const box=
+        document
+        .getElementById("children");
+
+
+    const myChildren=
+        children.filter(
+            c =>
+            c.parentId===
+            currentParent.id
+        );
+
+
+    box.innerHTML="";
+
+
+    if(myChildren.length===0){
+
+        box.innerHTML=`
+
+            <div class="child-card">
+
+                <h3>
+                    👦 Aucun enfant
+                </h3>
+
+                <p style="
+                    color:#718078;
+                    margin-top:8px;
+                ">
+
+                    Cliquez sur « + Ajouter ».
+
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    myChildren.forEach(child=>{
+
+        let status=
+            "🟡 EN ATTENTE";
+
+        let statusClass=
+            "status-yellow";
+
+
+        if(child.cantineStatus==="ate"){
+
+            status="🟢 A MANGÉ";
+
+            statusClass="status-green";
+
+        }
+
+
+        if(child.cantineStatus==="didnot"){
+
+            status="🔴 N'A PAS MANGÉ";
+
+            statusClass="status-red";
+
+        }
+
+
+        if(child.cantineStatus==="partial"){
+
+            status="🟠 A MANGÉ UNE PARTIE";
+
+            statusClass="status-yellow";
+
+        }
+
+
+        box.innerHTML+=`
+
+            <div class="child-card">
+
+                <div class="child-top">
+
+                    <div class="avatar">
+
+                        ${child.name
+                        .charAt(0)
+                        .toUpperCase()}
+
+                    </div>
+
+                    <div class="child-info">
+
+                        <h3>
+                            ${safe(child.name)}
+                        </h3>
+
+                        <small>
+
+                            Classe :
+                            ${safe(child.classe)}
+
+                            <br>
+
+                            Matricule :
+                            ${safe(child.matricule)}
+
+                        </small>
+
+                    </div>
+
+                    <span class="
+                        status
+                        ${statusClass}
+                    ">
+
+                        ${status}
+
+                    </span>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button
+                        class="eat"
+                        onclick="
+                            parentStatus(
+                                '${child.id}',
+                                'eat'
+                            )
+                        ">
+
+                        ✓ MON ENFANT MANGE
+
+                    </button>
+
+
+                    <button
+                        class="noeat"
+                        onclick="
+                            parentStatus(
+                                '${child.id}',
+                                'didnot'
+                            )
+                        ">
+
+                        ✕ MON ENFANT NE MANGE PAS
+
+                    </button>
+
+                </div>
+
+
+                ${
+                    child.lastReport
+                    ?
+                    `
+                    <div style="
+                        margin-top:12px;
+                        background:#f5f7f5;
+                        padding:12px;
+                        border-radius:10px;
+                        font-size:13px;
+                    ">
+
+                        📩 Dernier retour :
+
+                        <b>
+                            ${reportText(
+                                child.lastReport.status
+                            )}
+                        </b>
+
+                        ${
+                            child.lastReport.remark
+                            ?
+                            `<br>📝
+                            ${safe(
+                                child.lastReport.remark
+                            )}`
+                            :
+                            ""
+                        }
+
+                    </div>
+                    `
+                    :
+                    ""
+                }
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+function loadNotifications(){
+
+    const box=
+        document
+        .getElementById("notifications");
+
+
+    const mine=
+        notifications
+        .filter(
+            n =>
+            n.parentId===
+            currentParent.id
+        )
+        .sort(
+            (a,b)=>
+            b.createdAt-a.createdAt
+        );
+
+
+    box.innerHTML="";
+
+
+    if(mine.length===0){
+
+        box.innerHTML=`
+
+            <div class="notification">
+
+                📭 Aucune notification pour le moment.
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    mine.forEach(n=>{
+
+        box.innerHTML+=`
+
+            <div class="notification">
+
+                <div class="notification-head">
+
+                    <strong>
+
+                        ${
+                            n.status==="didnot"
+                            ? "🔴"
+                            :
+                            n.status==="partial"
+                            ? "🟠"
+                            : "🟢"
+                        }
+
+                        ${safe(n.childName)}
+
+                    </strong>
+
+                    <span class="notification-date">
+
+                        ${dateTime(n.createdAt)}
+
+                    </span>
+
+                </div>
+
+
+                <div class="notification-message">
+
+                    <b>
+                        La cantine signale :
+                    </b>
+
+                    <br>
+
+                    ${reportText(n.status)}
+
+                </div>
+
+
+                ${
+                    n.remark
+                    ?
+                    `
+                    <div class="remark">
+
+                        📝 <b>Remarque :</b>
+
+                        <br>
+
+                        ${safe(n.remark)}
+
+                    </div>
+                    `
+                    :
+                    ""
+                }
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================================
+   CANTINE
+========================================= */
+
+function loadCantine(){
+
+    document
+    .getElementById("total")
+    .innerText=
+    children.length;
+
+
+    document
+    .getElementById("willEat")
+    .innerText=
+    children.filter(
+        c=>c.parentStatus==="eat"
+    ).length;
+
+
+    document
+    .getElementById("willNotEat")
+    .innerText=
+    children.filter(
+        c=>c.parentStatus==="didnot"
+    ).length;
+
+
+    loadAlerts();
+
+    loadCantineChildren();
+
+    loadCantineMenus();
+
+}
+
+
+/* =========================================
+   ALERTES PARENT
+========================================= */
+
+function loadAlerts(){
+
+    const box=
+        document
+        .getElementById("alerts");
+
+
+    const alerts=
+        children.filter(
+            c=>c.parentStatus==="didnot"
+        );
+
+
+    box.innerHTML="";
+
+
+    if(alerts.length===0){
+
+        box.innerHTML=`
+
+            <div class="alert"
+                style="
+                    background:#e8f5ed;
+                    border-color:#a9d6b8;
+                ">
+
+                <h3 style="color:#287848">
+
+                    ✅ Aucun signalement.
+
+                </h3>
+
+                <p>
+                    Aucun parent n'a signalé
+                    que son enfant ne mangera pas.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    box.innerHTML=`
+
+        <div class="alert">
+
+            <h3>
+                🔔 ${alerts.length}
+                enfant(s) ne mangeront pas
+            </h3>
+
+            <p>
+                Signalements envoyés par les parents.
+            </p>
+
+            ${alerts.map(child=>`
+
+                <div class="alert-item">
+
+                    <div>
+
+                        <b>
+                            ${safe(child.name)}
+                        </b>
+
+                        <br>
+
+                        <small>
+
+                            ${safe(child.classe)}
+                            ·
+                            ${safe(child.matricule)}
+
+                        </small>
+
+                    </div>
+
+                    <strong style="color:#c3443d">
+
+                        NE MANGE PAS
+
+                    </strong>
+
+                </div>
+
+            `).join("")}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================
+   ENFANTS CANTINE
+========================================= */
+
+function loadCantineChildren(){
+
+    const box=
+        document
+        .getElementById("cantineChildren");
+
+
+    box.innerHTML="";
+
+
+    if(children.length===0){
+
+        box.innerHTML=`
+
+            <div class="cantine-child">
+
+                Aucun enfant enregistré.
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    children.forEach(child=>{
+
+        let status=
+            "🟡 EN ATTENTE";
+
+
+        if(child.cantineStatus==="ate")
+            status="🟢 A MANGÉ";
+
+
+        if(child.cantineStatus==="didnot")
+            status="🔴 N'A PAS MANGÉ";
+
+
+        if(child.cantineStatus==="partial")
+            status="🟠 A MANGÉ UNE PARTIE";
+
+
+        box.innerHTML+=`
+
+            <div class="cantine-child">
+
+                <div class="cantine-child-top">
+
+                    <div>
+
+                        <strong>
+
+                            ${status}
+                            <br>
+
+                            👦 ${safe(child.name)}
+
+                        </strong>
+
+                        <small>
+
+                            Classe :
+                            ${safe(child.classe)}
+
+                            <br>
+
+                            Matricule :
+                            ${safe(child.matricule)}
+
+                            <br>
+
+                            Parent indique :
+
+                            ${
+                                child.parentStatus==="eat"
+                                ?
+                                "🟢 Mange"
+                                :
+                                "🔴 Ne mange pas"
+                            }
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="cantine-actions">
+
+                    <button
+                        class="ate"
+                        onclick="
+                            quickReport(
+                                '${child.id}',
+                                'ate'
+                            )
+                        ">
+
+                        ✓ A MANGÉ
+
+                    </button>
+
+
+                    <button
+                        class="didnot"
+                        onclick="
+                            quickReport(
+                                '${child.id}',
+                                'didnot'
+                            )
+                        ">
+
+                        ✕ N'A PAS MANGÉ
+
+                    </button>
+
+
+                    <button
+                        class="partial"
+                        onclick="
+                            quickReport(
+                                '${child.id}',
+                                'partial'
+                            )
+                        ">
+
+                        ◐ UNE PARTIE
+
+                    </button>
+
+
+                    <button
+                        class="note"
+                        onclick="
+                            openReportModal(
+                                '${child.id}'
+                            )
+                        ">
+
+                        📝 REMARQUE
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================================
+   SIGNAL RAPIDE
+========================================= */
+
+function quickReport(
+    childId,
+    status
+){
+
+    const child=
+        children.find(
+            c=>c.id===childId
+        );
+
+
+    if(!child){
+        return;
+    }
+
+
+    sendReportToParent(
+        child,
+        status,
+        ""
+    );
+
+}
+
+
+/* =========================================
+   MODAL SIGNALEMENT
+========================================= */
+
+function openReportModal(
+    childId
+){
+
+    selectedChild=childId;
+
+
+    const child=
+        children.find(
+            c=>c.id===childId
+        );
+
+
+    document
+    .getElementById("reportChildName")
+    .innerText=
+    "Enfant : "+child.name;
+
+
+    document
+    .getElementById("reportStatus")
+    .value="ate";
+
+
+    document
+    .getElementById("reportRemark")
+    .value="";
+
+
+    document
+    .getElementById("reportModal")
+    .classList
+    .add("show");
+
+}
+
+
+function closeReportModal(){
+
+    document
+    .getElementById("reportModal")
+    .classList
+    .remove("show");
+
+    selectedChild=null;
+
+}
+
+
+/* =========================================
+   ENVOYER RAPPORT
+========================================= */
+
+function sendReport(){
+
+    if(!selectedChild){
+        return;
+    }
+
+
+    const child=
+        children.find(
+            c=>c.id===selectedChild
+        );
+
+
+    const status=
+        document
+        .getElementById("reportStatus")
+        .value;
+
+
+    const remark=
+        document
+        .getElementById("reportRemark")
+        .value
+        .trim();
+
+
+    sendReportToParent(
+        child,
+        status,
+        remark
+    );
+
+
+    closeReportModal();
+
+}
+
+
+/* =========================================
+   RAPPORT → NOTIFICATION PARENT
+========================================= */
+
+function sendReportToParent(
+    child,
+    status,
+    remark
+){
+
+    child.cantineStatus=status;
+
+
+    child.lastReport={
+
+        status:status,
+
+        remark:remark,
+
+        createdAt:Date.now()
+
+    };
+
+
+    saveChildren();
+
+
+    notifications.push({
+
+        id:Date.now().toString(),
+
+        parentId:child.parentId,
+
+        childId:child.id,
+
+        childName:child.name,
+
+        status:status,
+
+        remark:remark,
+
+        createdAt:Date.now()
+
+    });
+
+
+    localStorage.setItem(
+        "gse_notifications",
+        JSON.stringify(notifications)
+    );
+
+
+    loadCantine();
+
+
+    alert(
+        "📩 Le parent a reçu la notification dans son espace."
+    );
+
+}
+
+
+/* =========================================
+   MENUS
+========================================= */
+
+function openMenuModal(){
+
+    document
+    .getElementById("menuModal")
+    .classList
+    .add("show");
+
+}
+
+
+function closeMenuModal(){
+
+    document
+    .getElementById("menuModal")
+    .classList
+    .remove("show");
+
+}
+
+
+function saveMenu(){
+
+    const date=
+        document
+        .getElementById("menuDate")
+        .value;
+
+    const plat=
+        document
+        .getElementById("menuPlat")
+        .value
+        .trim();
+
+    const accompagnement=
+        document
+        .getElementById("menuAccompagnement")
+        .value
+        .trim();
+
+    const dessert=
+        document
+        .getElementById("menuDessert")
+        .value
+        .trim();
+
+    const boisson=
+        document
+        .getElementById("menuBoisson")
+        .value
+        .trim();
+
+
+    if(
+        !date ||
+        !plat ||
+        !accompagnement ||
+        !dessert ||
+        !boisson
+    ){
+
+        alert(
+            "Veuillez remplir tous les champs."
+        );
+
+        return;
+    }
+
+
+    menus.push({
+
+        id:Date.now().toString(),
+
+        date:date,
+
+        plat:plat,
+
+        accompagnement:accompagnement,
+
+        dessert:dessert,
+
+        boisson:boisson
+
+    });
+
+
+    localStorage.setItem(
+        "gse_menus",
+        JSON.stringify(menus)
+    );
+
+
+    closeMenuModal();
+
+    loadCantine();
+
+}
+
+
+function loadParentMenus(){
+
+    const box=
+        document
+        .getElementById("parentMenus");
+
+
+    box.innerHTML="";
+
+
+    if(menus.length===0){
+
+        box.innerHTML=`
+
+            <div class="menu-card">
+
+                🍛 Aucun menu publié.
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    menus.forEach(menu=>{
+
+        box.innerHTML+=menuHTML(menu);
+
+    });
+
+}
+
+
+function loadCantineMenus(){
+
+    const box=
+        document
+        .getElementById("cantineMenus");
+
+
+    box.innerHTML="";
+
+
+    menus.forEach(menu=>{
+
+        box.innerHTML+=`
+
+            ${menuHTML(menu)}
+
+            <button
+                class="btn"
+                style="
+                    background:#ffe9e6;
+                    color:#c3443d;
+                    margin-bottom:15px;
+                "
+                onclick="
+                    deleteMenu('${menu.id}')
+                ">
+
+                🗑️ Supprimer
+
+            </button>
+
+        `;
+
+    });
+
+}
+
+
+function menuHTML(menu){
+
+    return `
+
+        <div class="menu-card">
+
+            <h3 style="
+                color:#dc6025;
+                margin-bottom:12px;
+            ">
+
+                📅 ${formatDate(menu.date)}
+
+            </h3>
+
+            <p>
+                🍚 <b>Plat :</b>
+                ${safe(menu.plat)}
+            </p>
+
+            <p style="margin-top:7px">
+                🥗 <b>Accompagnement :</b>
+                ${safe(menu.accompagnement)}
+            </p>
+
+            <p style="margin-top:7px">
+                🍌 <b>Dessert :</b>
+                ${safe(menu.dessert)}
+            </p>
+
+            <p style="margin-top:7px">
+                🥤 <b>Boisson :</b>
+                ${safe(menu.boisson)}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+function deleteMenu(id){
+
+    if(!confirm(
+        "Supprimer ce menu ?"
+    )){
+        return;
+    }
+
+
+    menus=
+        menus.filter(
+            m=>m.id!==id
+        );
+
+
+    localStorage.setItem(
+        "gse_menus",
+        JSON.stringify(menus)
+    );
+
+
+    loadCantine();
+
+}
+
+
+/* =========================================
+   OUTILS
+========================================= */
+
+function saveChildren(){
+
+    localStorage.setItem(
+        "gse_children",
+        JSON.stringify(children)
+    );
+
+}
+
+
+function reportText(status){
+
+    if(status==="ate")
+        return "L'enfant a mangé.";
+
+    if(status==="didnot")
+        return "L'enfant n'a pas mangé.";
+
+    if(status==="partial")
+        return "L'enfant a mangé une partie de son repas.";
+
+    return "Information concernant le repas.";
+
+}
+
+
+function formatDate(date){
+
+    if(!date)
+        return "";
+
+    const p=date.split("-");
+
+    return p[2]+"/"+p[1]+"/"+p[0];
+
+}
+
+
+function dateTime(timestamp){
+
+    const d=
+        new Date(timestamp);
+
+    return d.toLocaleDateString(
+        "fr-FR"
+    )
+    +" à "+
+    d.toLocaleTimeString(
+        "fr-FR",
+        {
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+
+}
+
+
+function safe(text){
+
+    return String(text||"")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
 
 </script>
 
 </body>
-
 </html>
