@@ -782,6 +782,17 @@ footer p{
 
         <div id="parentMessage" class="message"></div>
 
+        <p style="
+            text-align:center;
+            margin-top:20px;
+            color:#718078;
+            font-size:12px;
+        ">
+            Identifiants de test :
+            <b>Maman Diby</b> /
+            <b>1234</b>
+        </p>
+
     </div>
 
 </section>
@@ -1334,29 +1345,93 @@ footer p{
    DONNÉES
 ========================================= */
 
-let parents =
-JSON.parse(
-    localStorage.getItem("gse_parents")
-) || [];
+let parents = JSON.parse(localStorage.getItem("gse_parents"));
+let children = JSON.parse(localStorage.getItem("gse_children"));
+let menus = JSON.parse(localStorage.getItem("gse_menus"));
+let notifications = JSON.parse(localStorage.getItem("gse_notifications"));
 
-let children =
-JSON.parse(
-    localStorage.getItem("gse_children")
-) || [];
+// Initialisation automatique des données de test
+if (!parents || parents.length === 0) {
+    parents = [
+        { id: "p1", name: "Maman Diby", password: "1234" },
+        { id: "p2", name: "Famille Dupont", password: "1234" }
+    ];
+    localStorage.setItem("gse_parents", JSON.stringify(parents));
+}
 
-let menus =
-JSON.parse(
-    localStorage.getItem("gse_menus")
-) || [];
+if (!children || children.length === 0) {
+    children = [
+        {
+            id: "c1",
+            parentId: "p1",
+            name: "Ange Diby",
+            matricule: "GSE-2026-01",
+            classe: "6e",
+            parentStatus: "eat",
+            cantineStatus: "ate",
+            lastReport: {
+                status: "ate",
+                remark: "A mangé tout son plat et son dessert !",
+                createdAt: Date.now() - 7200000
+            }
+        },
+        {
+            id: "c2",
+            parentId: "p1",
+            name: "Sarah Diby",
+            matricule: "GSE-2026-02",
+            classe: "4e",
+            parentStatus: "eat",
+            cantineStatus: "waiting",
+            lastReport: null
+        },
+        {
+            id: "c3",
+            parentId: "p2",
+            name: "Lucas Dupont",
+            matricule: "GSE-2026-03",
+            classe: "5e",
+            parentStatus: "didnot",
+            cantineStatus: "waiting",
+            lastReport: null
+        }
+    ];
+    localStorage.setItem("gse_children", JSON.stringify(children));
+}
 
-let notifications =
-JSON.parse(
-    localStorage.getItem("gse_notifications")
-) || [];
+if (!menus || menus.length === 0) {
+    const today = new Date().toISOString().split("T")[0];
+    menus = [
+        {
+            id: "m1",
+            date: today,
+            plat: "Riz au gras & Poulet braisé",
+            accompagnement: "Alloco & Salade fraîche",
+            dessert: "Fruits de saison (Ananas & Papaye)",
+            boisson: "Jus de Bissap maison"
+        }
+    ];
+    localStorage.setItem("gse_menus", JSON.stringify(menus));
+}
 
-let currentParent=null;
+if (!notifications || notifications.length === 0) {
+    notifications = [
+        {
+            id: "n1",
+            parentId: "p1",
+            childId: "c1",
+            childName: "Ange Diby",
+            status: "ate",
+            remark: "A mangé tout son plat et son dessert !",
+            createdAt: Date.now() - 7200000
+        }
+    ];
+    localStorage.setItem("gse_notifications", JSON.stringify(notifications));
+}
 
-let selectedChild=null;
+let currentParent = null;
+
+let selectedChild = null;
 
 
 /* =========================================
