@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Boutique Maman Diby</title>
+
+<style>
+
+/* ================= BASE ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:white;
+    padding:15px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 10px #ddd;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#198754;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo-icon{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#198754;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:23px;
+}
+
+.panier-btn{
+    background:#198754;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ================= ACCUEIL ================= */
+
+.hero{
+    background:linear-gradient(135deg,#087c49,#42b883);
+    color:white;
+    text-align:center;
+    padding:60px 7%;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    background:white;
+    color:#198754;
+    border:0;
+    padding:14px 25px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories{
+    background:white;
+    padding:20px 6%;
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+}
+
+.cat{
+    background:white;
+    border:1px solid #ddd;
+    padding:10px 18px;
+    border-radius:30px;
+    white-space:nowrap;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cat.active,
+.cat:hover{
+    background:#198754;
+    color:white;
+}
+
+/* ================= PRODUITS ================= */
+
+.produits-section{
+    padding:40px 6%;
+}
+
+.produits-section h2{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:30px;
+}
+
+.produits{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.produit{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 15px #ddd;
+    transition:.2s;
+}
+
+.produit:hover{
+    transform:translateY(-4px);
+}
+
+.photo{
+    height:210px;
+    padding:10px;
+    background:#fafafa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.info{
+    padding:17px;
+}
+
+.categorie{
+    color:#777;
+    font-size:12px;
+    text-transform:uppercase;
+    margin-bottom:5px;
+}
+
+.info h3{
+    margin-bottom:8px;
+}
+
+.prix{
+    color:#198754;
+    font-size:19px;
+    font-weight:bold;
+    margin:12px 0;
+}
+
+.info button{
+    width:100%;
+    border:0;
+    background:#198754;
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.info button:hover{
+    background:#146c43;
+}
+
+/* ================= PANIER ================= */
+
+.panier{
+    position:fixed;
+    right:-430px;
+    top:0;
+    width:420px;
+    height:100%;
+    background:white;
+    z-index:300;
+    box-shadow:-5px 0 20px #aaa;
+    padding:25px;
+    transition:.3s;
+    overflow-y:auto;
+}
+
+.panier.ouvert{
+    right:0;
+}
+
+.fermer{
+    float:right;
+    background:#dc3545;
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.panier h2{
+    margin-bottom:25px;
+}
+
+.article{
+    display:flex;
+    gap:10px;
+    border-bottom:1px solid #ddd;
+    padding:15px 0;
+}
+
+.article img{
+    width:65px;
+    height:65px;
+    object-fit:contain;
+}
+
+.article-info{
+    flex:1;
+}
+
+.quantite{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:8px;
+}
+
+.quantite button{
+    width:28px;
+    height:28px;
+    border:0;
+    background:#198754;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.quantite .supprimer{
+    background:#dc3545;
+}
+
+.total{
+    color:#198754;
+    font-size:22px;
+    font-weight:bold;
+    margin:25px 0;
+}
+
+/* ================= PAIEMENT ================= */
+
+.paiement-box{
+    background:#f3e8ff;
+    border:2px solid #7b2cbf;
+    border-radius:12px;
+    padding:18px;
+    margin:20px 0;
+}
+
+.paiement-box h3{
+    color:#6a1b9a;
+    margin-bottom:10px;
+}
+
+.wave-numero{
+    background:white;
+    padding:14px;
+    border-radius:8px;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+    color:#6a1b9a;
+    margin:12px 0;
+}
+
+.paiement-box p{
+    line-height:1.5;
+}
+
+.confirmation{
+    width:100%;
+    background:#6a1b9a;
+    color:white;
+    border:0;
+    padding:14px;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:12px;
+}
+
+.confirmation:hover{
+    background:#4a1475;
+}
+
+/* ================= FORMULAIRE ================= */
+
+.commande{
+    border-top:1px solid #ddd;
+    padding-top:20px;
+}
+
+.commande h3{
+    margin-bottom:15px;
+}
+
+.commande input,
+.commande textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.commande textarea{
+    height:80px;
+    resize:none;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:30px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1000px){
+
+    .produits{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .produits{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .panier{
+        width:100%;
+        right:-100%;
+    }
+
+    .photo{
+        height:150px;
+    }
+
+    .info{
+        padding:10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">
+
+<div class="logo-icon">
+🛒
+</div>
+
+MAMAN DIBY
+
+</div>
+
+<button class="panier-btn"
+onclick="ouvrirPanier()">
+
+🛒 Panier
+(<span id="nombrePanier">0</span>)
+
+</button>
+
+</header>
+
+
+<!-- ================= ACCUEIL ================= -->
+
+<section class="hero">
+
+<h1>
+Bienvenue chez Boutique Maman Diby 🛒
+</h1>
+
+<p>
+Votre supérette en ligne en Côte d'Ivoire.
+<br>
+Commandez vos produits et faites-vous livrer.
+</p>
+
+<button
+onclick="document.getElementById('produits').scrollIntoView()">
+
+Voir les produits
+
+</button>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<div class="categories">
+
+<button class="cat active"
+onclick="filtrer('Tous',this)">
+🛒 Tous
+</button>
+
+<button class="cat"
+onclick="filtrer('Riz',this)">
+🍚 Riz
+</button>
+
+<button class="cat"
+onclick="filtrer('Huiles',this)">
+🫗 Huiles
+</button>
+
+<button class="cat"
+onclick="filtrer('Pâtes',this)">
+🍝 Pâtes
+</button>
+
+<button class="cat"
+onclick="filtrer('Épicerie',this)">
+🛒 Épicerie
+</button>
+
+<button class="cat"
+onclick="filtrer('Boissons',this)">
+🥤 Boissons
+</button>
+
+<button class="cat"
+onclick="filtrer('Bébé',this)">
+👶 Bébé
+</button>
+
+<button class="cat"
+onclick="filtrer('Maison',this)">
+🏠 Maison
+</button>
+
+</div>
+
+
+<!-- ================= PRODUITS ================= -->
+
+<section class="produits-section"
+id="produits">
+
+<h2>
+🛍️ Nos produits
+</h2>
+
+<div
+class="produits"
+id="listeProduits">
+</div>
+
+</section>
+
+
+<!-- ================= PANIER ================= -->
+
+<div class="panier"
+id="panier">
+
+<button
+class="fermer"
+onclick="fermerPanier()">
+X
+</button>
+
+<h2>
+🛒 Votre panier
+</h2>
+
+<div id="articles"></div>
+
+<div class="total">
+
+Total :
+<span id="total">0</span>
+FCFA
+
+</div>
+
+
+<!-- ================= INFORMATIONS CLIENT ================= -->
+
+<div class="commande">
+
+<h3>
+📦 Informations de livraison
+</h3>
+
+<input
+id="nom"
+type="text"
+placeholder="Votre nom"
+>
+
+<input
+id="telephone"
+type="tel"
+placeholder="Votre numéro de téléphone"
+>
+
+<textarea
+id="adresse"
+placeholder="Votre adresse de livraison"
+></textarea>
+
+
+<!-- ================= WAVE ================= -->
+
+<div class="paiement-box">
+
+<h3>
+🟣 Paiement obligatoire par Wave
+</h3>
+
+<p>
+Pour recevoir votre commande,
+vous devez effectuer le paiement
+avant la livraison.
+</p>
+
+<p>
+Envoyez exactement le montant
+affiché ci-dessus au numéro Wave :
+</p>
+
+<div class="wave-numero">
+
+01 41 24 64 03
+
+</div>
+
+<p>
+Après avoir effectué le paiement,
+cliquez sur le bouton ci-dessous.
+</p>
+
+<button
+class="confirmation"
+onclick="confirmerPaiement()">
+
+✅ J'ai effectué le paiement Wave
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<h3>
+🛒 Boutique Maman Diby
+</h3>
+
+<p>
+Vos courses simplement.
+Nous préparons et livrons vos commandes.
+</p>
+
+<br>
+
+<p>
+🟣 Paiement par Wave avant livraison
+</p>
+
+<br>
+
+<p>
+© 2026 Boutique Maman Diby
+</p>
+
+</footer>
+
+
+<script>
+
+
+/* ==================================================
+   PRODUITS
+================================================== */
+
+const produits = [
+
+/* RIZ */
+
+{
+id:1,
+nom:"Riz Maman 5 kg",
+prix:3500,
+categorie:"Riz",
+image:"https://ekco-ci.com/ecommerce/wp-content/uploads/2024/10/1-25-5.jpg"
+},
+
+{
+id:2,
+nom:"Riz Maman 22,5 kg",
+prix:12900,
+categorie:"Riz",
+image:"https://ekco-ci.com/ecommerce/wp-content/uploads/2024/10/1-25-5.jpg"
+},
+
+{
+id:3,
+nom:"Riz Maman 25 kg",
+prix:14500,
+categorie:"Riz",
+image:"https://ekco-ci.com/ecommerce/wp-content/uploads/2024/10/1-25-5.jpg"
+},
+
+
+/* HUILE */
+
+{
+id:4,
+nom:"Huile Dinor 90 cl",
+prix:1200,
+categorie:"Huiles",
+image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
+},
+
+{
+id:5,
+nom:"Huile Dinor 1,5 L",
+prix:1775,
+categorie:"Huiles",
+image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
+},
+
+{
+id:6,
+nom:"Huile Dinor 3 L",
+prix:3750,
+categorie:"Huiles",
+image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
+},
+
+{
+id:7,
+nom:"Huile Dinor 5 L",
+prix:6100,
+categorie:"Huiles",
+image:"https://www.yakromarket.ci/181-large_default/huile-dinor-90cl.jpg"
+},
+
+
+/* PATES */
+
+{
+id:8,
+nom:"Spaghetti 500 g",
+prix:700,
+categorie:"Pâtes",
+image:"https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:9,
+nom:"Macaroni",
+prix:700,
+categorie:"Pâtes",
+image:"https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:10,
+nom:"Vermicelle",
+prix:700,
+categorie:"Pâtes",
+image:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80"
+},
+
+
+/* EPICERIE */
+
+{
+id:11,
+nom:"Sucre en poudre 1 kg",
+prix:900,
+categorie:"Épicerie",
+image:"https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:12,
+nom:"Sucre en carrés",
+prix:1000,
+categorie:"Épicerie",
+image:"https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:13,
+nom:"Sel 1 kg",
+prix:300,
+categorie:"Épicerie",
+image:"https://images.unsplash.com/photo-1518110925495-5fe2c7d5f4f0?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:14,
+nom:"Farine 1 kg",
+prix:900,
+categorie:"Épicerie",
+image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:15,
+nom:"Tomate concentrée",
+prix:500,
+categorie:"Épicerie",
+image:"https://images.unsplash.com/photo-1561136594-7f68413baa99?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:16,
+nom:"Lait en poudre",
+prix:1500,
+categorie:"Épicerie",
+image:"https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80"
+},
+
+
+/* NESCAFE */
+
+{
+id:17,
+nom:"Nescafé",
+prix:1500,
+categorie:"Épicerie",
+image:"https://m.media-amazon.com/images/I/71Qwq7V5ZJL._SL1500_.jpg"
+},
+
+
+/* BISCUIT TEST */
+
+{
+id:18,
+nom:"Biscuit TEST",
+prix:50,
+categorie:"Épicerie",
+image:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+},
+
+
+/* BOISSONS */
+
+{
+id:19,
+nom:"Eau minérale",
+prix:500,
+categorie:"Boissons",
+image:"https://images.unsplash.com/photo-1564419320461-6870880221ad?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:20,
+nom:"Jus de fruits",
+prix:1000,
+categorie:"Boissons",
+image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:21,
+nom:"Boisson gazeuse",
+prix:500,
+categorie:"Boissons",
+image:"https://images.unsplash.com/photo-1629203849820-fdd70d49c38e?auto=format&fit=crop&w=600&q=80"
+},
+
+
+/* BEBE */
+
+{
+id:22,
+nom:"Cerelac 200 g",
+prix:1230,
+categorie:"Bébé",
+image:"https://m.media-amazon.com/images/I/71Z4hLQ2Y9L._SL1500_.jpg"
+},
+
+{
+id:23,
+nom:"Cerelac 400 g",
+prix:3160,
+categorie:"Bébé",
+image:"https://m.media-amazon.com/images/I/71X9Z9jYQBL._SL1500_.jpg"
+},
+
+{
+id:24,
+nom:"Couches bébé Taille 3",
+prix:3300,
+categorie:"Bébé",
+image:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:25,
+nom:"Couches bébé Taille 4",
+prix:3500,
+categorie:"Bébé",
+image:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:26,
+nom:"Couches bébé Taille 5",
+prix:4000,
+categorie:"Bébé",
+image:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80"
+},
+
+
+/* MAISON */
+
+{
+id:27,
+nom:"Savon",
+prix:600,
+categorie:"Maison",
+image:"https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:28,
+nom:"Liquide vaisselle",
+prix:1500,
+categorie:"Maison",
+image:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:29,
+nom:"Papier toilette",
+prix:2000,
+categorie:"Maison",
+image:"https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=600&q=80"
+}
+
+];
+
+
+let panier=[];
+
+
+/* ==================================================
+   AFFICHER LES PRODUITS
+================================================== */
+
+function afficherProduits(liste=produits){
+
+let zone=document.getElementById("listeProduits");
+
+zone.innerHTML="";
+
+liste.forEach(p=>{
+
+zone.innerHTML+=`
+
+<div class="produit">
+
+<div class="photo">
+
+<img
+src="${p.image}"
+alt="${p.nom}"
+onerror="this.src='https://placehold.co/500x400?text=Produit'"
+>
+
+</div>
+
+<div class="info">
+
+<div class="categorie">
+${p.categorie}
+</div>
+
+<h3>
+${p.nom}
+</h3>
+
+<div class="prix">
+${p.prix.toLocaleString("fr-FR")} FCFA
+</div>
+
+<button onclick="ajouter(${p.id})">
+🛒 Ajouter au panier
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* ==================================================
+   AJOUTER
+================================================== */
+
+function ajouter(id){
+
+let produit=produits.find(p=>p.id===id);
+
+let existe=panier.find(p=>p.id===id);
+
+if(existe){
+
+existe.quantite++;
+
+}else{
+
+panier.push({
+
+...produit,
+
+quantite:1
+
+});
+
+}
+
+afficherPanier();
+
+ouvrirPanier();
+
+}
+
+
+/* ==================================================
+   PANIER
+================================================== */
+
+function afficherPanier(){
+
+let zone=document.getElementById("articles");
+
+zone.innerHTML="";
+
+let total=0;
+
+let nombre=0;
+
+panier.forEach(p=>{
+
+let sousTotal=p.prix*p.quantite;
+
+total+=sousTotal;
+
+nombre+=p.quantite;
+
+zone.innerHTML+=`
+
+<div class="article">
+
+<img
+src="${p.image}"
+alt="${p.nom}"
+>
+
+<div class="article-info">
+
+<strong>
+${p.nom}
+</strong>
+
+<br>
+
+${sousTotal.toLocaleString("fr-FR")}
+FCFA
+
+<div class="quantite">
+
+<button onclick="moins(${p.id})">
+−
+</button>
+
+<span>
+${p.quantite}
+</span>
+
+<button onclick="plus(${p.id})">
++
+</button>
+
+<button
+class="supprimer"
+onclick="supprimer(${p.id})">
+🗑️
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+if(panier.length===0){
+
+zone.innerHTML=
+"<p>Votre panier est vide.</p>";
+
+}
+
+document.getElementById("total").textContent=
+total.toLocaleString("fr-FR");
+
+document.getElementById("nombrePanier").textContent=
+nombre;
+
+}
+
+
+/* ==================================================
+   QUANTITES
+================================================== */
+
+function plus(id){
+
+let p=panier.find(x=>x.id===id);
+
+p.quantite++;
+
+afficherPanier();
+
+}
+
+
+function moins(id){
+
+let p=panier.find(x=>x.id===id);
+
+p.quantite--;
+
+if(p.quantite<=0){
+
+supprimer(id);
+
+return;
+
+}
+
+afficherPanier();
+
+}
+
+
+function supprimer(id){
+
+panier=panier.filter(p=>p.id!==id);
+
+afficherPanier();
+
+}
+
+
+/* ==================================================
+   FILTRE
+================================================== */
+
+function filtrer(categorie,bouton){
+
+document
+.querySelectorAll(".cat")
+.forEach(x=>x.classList.remove("active"));
+
+bouton.classList.add("active");
+
+if(categorie==="Tous"){
+
+afficherProduits(produits);
+
+}else{
+
+afficherProduits(
+produits.filter(
+p=>p.categorie===categorie
+)
+);
+
+}
+
+}
+
+
+/* ==================================================
+   PANIER OUVRIR / FERMER
+================================================== */
+
+function ouvrirPanier(){
+
+document
+.getElementById("panier")
+.classList.add("ouvert");
+
+}
+
+function fermerPanier(){
+
+document
+.getElementById("panier")
+.classList.remove("ouvert");
+
+}
+
+
+/* ==================================================
+   CONFIRMATION DU PAIEMENT WAVE
+================================================== */
+
+function confirmerPaiement(){
+
+if(panier.length===0){
+
+alert(
+"Votre panier est vide."
+);
+
+return;
+
+}
+
+let nom=
+document.getElementById("nom")
+.value
+.trim();
+
+let telephone=
+document.getElementById("telephone")
+.value
+.trim();
+
+let adresse=
+document.getElementById("adresse")
+.value
+.trim();
+
+
+if(
+nom==="" ||
+telephone==="" ||
+adresse===""
+){
+
+alert(
+"Veuillez remplir votre nom, téléphone et adresse avant de confirmer le paiement."
+);
+
+return;
+
+}
+
+
+/* CALCUL DU TOTAL */
+
+let total=0;
+
+panier.forEach(p=>{
+
+total+=p.prix*p.quantite;
+
+});
+
+
+/* MESSAGE */
+
+let message=
+"🛒 *NOUVELLE COMMANDE - BOUTIQUE MAMAN DIBY*%0A%0A";
+
+message+=
+"👤 Client : "+
+encodeURIComponent(nom)+
+"%0A";
+
+message+=
+"📞 Téléphone : "+
+encodeURIComponent(telephone)+
+"%0A";
+
+message+=
+"📍 Adresse : "+
+encodeURIComponent(adresse)+
+"%0A%0A";
+
+message+=
+"🟣 *PAIEMENT WAVE*%0A";
+
+message+=
+"Numéro Wave : 01 41 24 64 03%0A";
+
+message+=
+"💰 Montant à payer : "+
+total.toLocaleString("fr-FR")+
+" FCFA%0A";
+
+message+=
+"✅ Client indique avoir effectué le paiement.%0A%0A";
+
+message+=
+"🧺 *PRODUITS :*%0A";
+
+
+panier.forEach(p=>{
+
+let sousTotal=
+p.prix*p.quantite;
+
+message+=
+"• "+
+encodeURIComponent(p.nom)+
+" x"+
+p.quantite+
+" = "+
+sousTotal.toLocaleString("fr-FR")+
+" FCFA%0A";
+
+});
+
+
+message+=
+"%0A💰 *TOTAL : "+
+total.toLocaleString("fr-FR")+
+" FCFA*";
+
+
+/*
+==========================================
+NUMERO WHATSAPP DE MAMAN DIBY
+==========================================
+
+IMPORTANT :
+
+Le numéro que tu m'as donné
+01 41 24 64 03 est le numéro Wave.
+
+Il faut mettre ici le numéro
+WhatsApp de Maman Diby.
+
+Exemple :
+
+2250141246493
+
+*/
+
+let numeroWhatsApp=
+"2250000000000";
+
+
+let url=
+"https://wa.me/"+
+numeroWhatsApp+
+"?text="+
+message;
+
+
+/* OUVRIR WHATSAPP */
+
+window.open(
+url,
+"_blank"
+);
+
+}
+
+
+/* ==================================================
+   DEMARRAGE
+================================================== */
+
+afficherProduits();
+
+afficherPanier();
+
+</script>
+
+</body>
+
+</html>
